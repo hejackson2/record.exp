@@ -1,0 +1,16 @@
+# Record interactive terminal sessions using record.exp
+if [[ $- == *i* ]] && hash tty 2>/dev/null; then
+    # If this shell is the direct child of record.exp, mark this TTY as recorded
+    if [ "$UNDER_EXPECT" = "1" ]; then
+        export RECORDED_TTY=$(tty)
+        unset UNDER_EXPECT
+    fi
+
+    CURRENT_TTY=$(tty)
+    # If the current TTY is not recorded, run record.exp to record it
+    if [ -n "$CURRENT_TTY" ] && [ "$RECORDED_TTY" != "$CURRENT_TTY" ]; then
+        if [ -x ~/bin/record.exp ]; then
+            exec ~/bin/record.exp "$BASH"
+        fi
+    fi
+fi

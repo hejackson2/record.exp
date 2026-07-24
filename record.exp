@@ -1,0 +1,57 @@
+#!/usr/bin/expect
+
+## vibe coded @ https://gemini.google.com/share/c0bce32c818d on 20260508
+
+# Determine the shell path to run
+if { $argc > 0 } {
+    set shell_path [lindex $argv 0]
+} else {
+    set shell_path $env(SHELL)
+}
+set shell_name [file tail $shell_path]
+
+# Set the directory path and create it if needed
+set logdir "$env(HOME)/Documents/logs"
+exec mkdir -p $logdir
+
+# Generate the timestamped filename
+set ts [clock seconds]
+set pid [pid]
+set filename [clock format $ts -format "%Y%m%d-%H%M%S__${pid}__${shell_name}.log"]
+set fullpath "$logdir/$filename"
+
+# Start the shell
+set env(IN_EXPECT) 1
+set env(UNDER_EXPECT) 1
+spawn -noecho $shell_path -l
+
+# Handle window resizing (SIGWINCH)
+trap {
+    set rows [stty rows]
+    set cols [stty columns]
+    stty rows $rows columns $cols < $spawn_out(slave,name)
+} SIGWINCH
+
+# Start logging
+log_file $fullpath
+send_user "Recording started to $fullpath\n"
+
+# Fix permissions immediately after the file is created
+if {[file exists $fullpath]} {
+  file attributes $fullpath -permissions 0600
+}
+
+# Control stays here until the shell exits
+interact
+
+# --- Post-Session Processing ---
+
+# Stop logging so the file handle is released
+log_file
+
+# Compress the file
+if {[file exists $fullpath]} {
+    ## send_user "\nClosing session. Compressing log file...\n"
+    exec gzip $fullpath
+    ## send_user "Log saved as: ${fullpath}.gz\n"
+}
