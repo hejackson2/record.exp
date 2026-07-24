@@ -16,10 +16,19 @@ Combining an Expect script ([record.exp](file:///Users/edjacks/files/personal/20
 
 ---
 
+## Example
+
+Below is a demonstration of `record.exp` recording a terminal session:
+
+![record.exp Demo](record.gif)
+
+---
+
 ## Files in this Repository
 
 - [record.exp](file:///Users/edjacks/files/personal/2026/20260724__record.exp/record.exp): Expect script that manages shell spawning, `SIGWINCH` trapping, session logging, and log compression.
 - [bashrc_snippet](file:///Users/edjacks/files/personal/2026/20260724__record.exp/bashrc_snippet): Shell initialization code snippet that checks TTY recording state and launches `record.exp` automatically.
+- [record.gif](file:///Users/edjacks/files/personal/2026/20260724__record.exp/record.gif): Animated GIF demonstration of `record.exp` recording a terminal session.
 
 ---
 
