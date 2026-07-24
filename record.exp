@@ -1,7 +1,5 @@
 #!/usr/bin/expect
 
-## vibe coded @ https://gemini.google.com/share/c0bce32c818d on 20260508
-
 # Determine the shell path to run
 if { $argc > 0 } {
     set shell_path [lindex $argv 0]
